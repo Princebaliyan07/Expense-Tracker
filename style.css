@@ -1,0 +1,382 @@
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --ink-teal: #0F3D3E;
+    --ink-teal-deep: #0A2C2D;
+    --paper: #FBF7EC;
+    --paper-shadow: #EFE7D4;
+    --gold: #C9A227;
+    --gold-bright: #E4BE3F;
+    --rust: #B3462F;
+    --rust-bright: #D1553A;
+    --text-main: #1E1B16;
+    --text-soft: #6B6255;
+    --divider: #D8CDB2;
+
+    --radius: 10px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 64px 20px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at 20% 10%, rgba(201, 162, 39, 0.08), transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(201, 162, 39, 0.06), transparent 45%),
+        linear-gradient(180deg, var(--ink-teal) 0%, var(--ink-teal-deep) 100%);
+    background-attachment: fixed;
+    animation: bg-fade-in 0.8s var(--ease) both;
+}
+
+@keyframes bg-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 40px 32px 28px;
+    position: relative;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.6) inset,
+        0 30px 60px -20px rgba(0, 0, 0, 0.55),
+        0 10px 25px -10px rgba(0, 0, 0, 0.35);
+    animation: drop-in 0.7s var(--ease) both;
+    animation-delay: 0.1s;
+}
+
+@keyframes drop-in {
+    from {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.container::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -11px;
+    height: 22px;
+    background:
+        linear-gradient(-45deg, var(--paper) 8px, transparent 0),
+        linear-gradient(45deg, var(--paper) 8px, transparent 0);
+    background-size: 16px 22px;
+    background-repeat: repeat-x;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.25));
+}
+
+h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 4px;
+    color: var(--ink-teal);
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 12px auto 0;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: expand-line 0.6s var(--ease) both;
+    animation-delay: 0.4s;
+}
+
+@keyframes expand-line {
+    from { width: 0; opacity: 0; }
+    to   { width: 56px; opacity: 1; }
+}
+
+h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin: 28px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--divider);
+}
+#expense-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+#expense-form input {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--divider);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.15s var(--ease);
+}
+
+#expense-name {
+    flex: 1 1 150px;
+}
+
+#expennse-amount {
+    flex: 0 1 110px;
+}
+
+#expense-form input::placeholder {
+    color: #B5AC9A;
+}
+
+#expense-form input:hover {
+    border-color: #C4B78C;
+}
+
+#expense-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.18);
+    transform: translateY(-1px);
+}
+
+#expense-form input:invalid:not(:placeholder-shown) {
+    border-color: var(--rust);
+}
+
+#expense-form button {
+    flex: 1 1 100%;
+    margin-top: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: linear-gradient(135deg, var(--ink-teal), var(--ink-teal-deep));
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+#expense-form button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transform: translateX(-120%);
+    transition: transform 0.6s var(--ease);
+}
+
+#expense-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -8px rgba(15, 61, 62, 0.6);
+}
+
+#expense-form button:hover::before {
+    transform: translateX(120%);
+}
+
+#expense-form button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ---------- List ---------- */
+
+#expense-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#expense-list:empty::after {
+    content: "No expenses yet — add your first one above.";
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-soft);
+    padding: 24px 0;
+    font-style: italic;
+}
+
+#expense-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 4px;
+    border-bottom: 1px dashed var(--divider);
+    animation: line-in 0.4s var(--ease) both;
+    transition: background 0.2s var(--ease);
+}
+
+#expense-list li:hover {
+    background: rgba(201, 162, 39, 0.06);
+}
+
+@keyframes line-in {
+    from {
+        opacity: 0;
+        transform: translateX(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#expense-list li span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#expense-list li button {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--rust);
+    background: rgba(179, 70, 47, 0.08);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+#expense-list li button:hover {
+    background: var(--rust);
+    color: #fff;
+    border-color: var(--rust-bright);
+    transform: scale(1.05);
+}
+
+#expense-list li button:active {
+    transform: scale(0.94);
+}
+
+/* removal animation hook (add class "removing" via JS before deleting, optional) */
+#expense-list li.removing {
+    animation: line-out 0.3s var(--ease) forwards;
+}
+
+@keyframes line-out {
+    to {
+        opacity: 0;
+        transform: translateX(18px) scale(0.96);
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+#total {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 2px solid var(--ink-teal);
+    display: flex;
+    justify-content: center;
+}
+
+#total h3 {
+    margin: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+#total-amount {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink-teal);
+    display: inline-block;
+    animation: stamp 0.4s var(--ease) both;
+}
+
+@keyframes stamp {
+    0%   { opacity: 0; transform: scale(1.4); }
+    60%  { opacity: 1; transform: scale(0.94); }
+    100% { transform: scale(1); }
+}
+
+#total::before {
+    content: "";
+}
+
+/* ---------- Scrollbar polish ---------- */
+
+#expense-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#expense-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#expense-list::-webkit-scrollbar-thumb {
+    background: var(--divider);
+    border-radius: 3px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 32px 20px 24px;
+    }
+
+    #expense-form input {
+        flex: 1 1 100%;
+    }
+}
